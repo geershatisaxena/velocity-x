@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080B12"><title>VELOCITY X</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="touch"><div class="tl"><button data-k="left">◀</button><button data-k="right">▶</button></div><div class="tr"><button data-k="nitro">N₂O</button><button data-k="down">BRK</button><button data-k="up">GAS</button></div></div>
+<div id="toast"></div>
+
+<section id="menu" class="screen"><h1 class="logo">VELOCITY <span>X</span></h1><p class="tag">Push Your Limits. Own The Road.</p>
+<nav class="panel col"><button class="pri" data-go="modes">Play Game</button><button data-go="garage">Garage</button><button data-go="help">How to Play</button><button data-go="settings">Settings</button><button data-go="board">Leaderboard</button><button data-go="about">About Game</button></nav></section>
+
+<section id="modes" class="screen hide"><h2>Select Mode</h2>
+<div class="row" id="envs"></div>
+<div class="cards">
+<button data-mode="quick"><b>Quick Race</b><small>5 AI rivals · 3 laps · finish on the podium</small></button>
+<button data-mode="trial"><b>Time Trial</b><small>No rivals · 3 laps · chase your best lap</small></button>
+<button data-mode="endless"><b>Endless Highway</b><small>Dodge traffic · speed keeps rising · 3 hits and you're out</small></button></div>
+<button data-go="menu">Back</button></section>
+
+<section id="garage" class="screen hide"><h2>Garage</h2><div class="panel col">
+<canvas id="prev" width="360" height="190"></canvas><div class="row"><button id="gPrev">◀</button><h3 id="gName"></h3><button id="gNext">▶</button></div>
+<div id="gStats"></div><div class="row" id="gCols"></div><p id="gLock" class="mu"></p>
+<button class="pri" id="gSel">Select Vehicle</button><button data-go="back">Back</button></div></section>
+
+<section id="help" class="screen hide"><h2>How to Play</h2><div class="panel">
+<table><tr><td>W / ↑</td><td>Accelerate</td></tr><tr><td>S / ↓</td><td>Brake</td></tr><tr><td>A D / ← →</td><td>Steer</td></tr><tr><td>Space</td><td>Nitro boost</td></tr><tr><td>P / Esc</td><td>Pause</td></tr><tr><td>R</td><td>Restart</td></tr><tr><td>M</td><td>Mute</td></tr></table>
+<p class="mu">Stay on the asphalt, overtake rivals, pass traffic closely for near-miss bonuses and use nitro on straights. Career points unlock new cars. On phones use the on-screen buttons.</p></div><button data-go="back">Back</button></section>
+
+<section id="about" class="screen hide"><h2>About</h2><div class="panel"><p><b>VELOCITY X</b> is a pseudo-3D arcade racer built with HTML5 Canvas, CSS3 and vanilla JavaScript. Four environments, six cars, three modes, AI rivals, nitro, procedural graphics and Web Audio sound — all offline, all saved locally.</p></div><button data-go="back">Back</button></section>
+
+<section id="settings" class="screen hide"><h2>Settings</h2><div class="panel col set">
+<label>Master <input type="range" min="0" max="1" step=".05" data-s="master"></label>
+<label>Music <input type="range" min="0" max="1" step=".05" data-s="music"></label>
+<label>Effects <input type="range" min="0" max="1" step=".05" data-s="sfx"></label>
+<label>Sensitivity <input type="range" min=".6" max="1.4" step=".1" data-s="sens"></label>
+<label>Graphics <select data-s="quality"><option value="high">High</option><option value="low">Low</option></select></label>
+<label>Difficulty <select data-s="difficulty"><option value="0.92">Easy</option><option value="1">Normal</option><option value="1.08">Hard</option></select></label>
+<label>Show FPS <input type="checkbox" data-s="fps"></label>
+<label>Screen shake <input type="checkbox" data-s="shake"></label>
+<label>Nickname <input type="text" maxlength="12" data-s="nick"></label>
+<div class="row"><button id="fs">Fullscreen</button><button id="mute">Mute / Unmute</button></div>
+<button data-go="back">Back</button></div></section>
+
+<section id="board" class="screen hide"><h2>Local Leaderboard</h2><p class="mu">Saved on this device only — not an online leaderboard.</p>
+<div class="row"><button data-sort="score">By Score</button><button data-sort="time">By Best Time</button></div>
+<div class="panel wide"><table id="bTab"></table></div><button data-go="menu">Back</button></section>
+
+<section id="pause" class="screen hide"><h2>Paused</h2><div class="panel col"><button class="pri" id="pResume">Resume Game</button><button id="pRestart">Restart Race</button><button data-go="settings">Settings</button><button id="pMenu">Main Menu</button></div></section>
+
+<section id="results" class="screen hide"><h2 id="resTitle"></h2><p id="resMsg" class="mu"></p><div class="panel grid" id="resBody"></div>
+<div class="row"><button class="pri" id="rAgain">Race Again</button><button data-act="garage">Garage</button><button data-act="quit">Main Menu</button></div></section>
+
+<script src="js/storage.js"></script><script src="js/audio.js"></script><script src="js/particles.js"></script><script src="js/controls.js"></script><script src="js/collision.js"></script><script src="js/road.js"></script><script src="js/environment.js"></script><script src="js/player.js"></script><script src="js/ai.js"></script><script src="js/scoring.js"></script><script src="js/hud.js"></script><script src="js/ui.js"></script><script src="js/game.js"></script><script src="js/main.js"></script>
+</body></html>
